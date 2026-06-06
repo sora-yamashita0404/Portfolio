@@ -1,0 +1,927 @@
+/* ============================================================
+   CSS カスタムプロパティ（変数）
+   色・フォント・余白を変更したい場合はここを編集してください
+============================================================ */
+:root {
+  /* --- カラーパレット --- */
+  --color-bg:          #f5f4f0;       /* ページ背景 */
+  --color-surface:     #ffffff;       /* カード・パネル背景 */
+  --color-navy:        #162040;       /* メインの紺色 */
+  --color-navy-mid:    #253660;       /* 少し明るい紺 */
+  --color-navy-light:  #354d8a;       /* アクセント紺 */
+  --color-gold:        #b8964a;       /* ゴールドアクセント */
+  --color-gold-light:  #d4ae6a;       /* 薄いゴールド */
+  --color-text:        #1a1a2e;       /* 本文テキスト */
+  --color-text-muted:  #6b7280;       /* サブテキスト */
+  --color-border:      #ddd9d0;       /* ボーダー */
+  --color-tag-bg:      #e8ebf5;       /* タグ背景 */
+  --color-tag-text:    #253660;       /* タグテキスト */
+
+  /* --- タイポグラフィ --- */
+  --font-display:  'Cormorant Garamond', 'Noto Serif JP', serif;
+  --font-mono:     'DM Mono', monospace;
+  --font-body:     'Noto Sans JP', sans-serif;
+
+  /* --- スペーシング --- */
+  --section-gap:   120px;   /* セクション間の余白 */
+  --card-radius:   4px;     /* カードの角丸 */
+  --max-width:     1100px;  /* コンテンツ最大幅 */
+}
+
+/* ============================================================
+   リセット・ベース
+============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.7;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { display: block; max-width: 100%; }
+
+/* ============================================================
+   ユーティリティ
+============================================================ */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section { padding: var(--section-gap) 0; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--color-navy);
+  line-height: 1.15;
+  margin-bottom: 48px;
+}
+
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--color-gold);
+  margin: 20px 0 40px;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  background: var(--color-tag-bg);
+  color: var(--color-tag-text);
+  border-radius: 2px;
+}
+
+/* ============================================================
+   ナビゲーション
+============================================================ */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(22, 32, 64, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184, 150, 74, 0.2);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+
+.nav-logo span {
+  color: var(--color-gold-light);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  transition: color 0.25s;
+}
+
+.nav-links a:hover { color: var(--color-gold-light); }
+
+/* ============================================================
+   ヒーローセクション
+============================================================ */
+#hero {
+  min-height: 100vh;
+  background: var(--color-navy);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 60px;
+}
+
+/* 背景グリッドパターン */
+#hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(53, 77, 138, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(53, 77, 138, 0.15) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* 右側のゴールドライン装飾 */
+#hero::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--color-gold) 40%, transparent);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--color-gold);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 30px;
+  height: 1px;
+  background: var(--color-gold);
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+/* ★ お名前をここに入力してください */
+.hero-name .given { font-style: italic; color: var(--color-gold-light); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 40px;
+  letter-spacing: 0.02em;
+}
+
+.hero-desc {
+  max-width: 520px;
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 48px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 32px;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: rgba(255,255,255,0.75);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+/* スクロールインジケーター */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, rgba(184,150,74,0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 1; transform: scaleY(0.7); }
+}
+
+/* ============================================================
+   About（経歴・自己紹介）
+============================================================ */
+#about {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-photo-wrap {
+  position: relative;
+}
+
+.about-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: var(--color-tag-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.about-photo-frame {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: -16px;
+  bottom: -16px;
+  border: 1px solid var(--color-gold);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.about-info h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--color-navy);
+  margin-bottom: 4px;
+}
+
+.about-subtitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 24px;
+}
+
+.about-bio {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+/* 基本情報テーブル */
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 32px;
+}
+
+.profile-table tr {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-table td {
+  padding: 10px 0;
+  font-size: 13.5px;
+  vertical-align: top;
+}
+
+.profile-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  width: 120px;
+  padding-top: 12px;
+}
+
+/* SNS・リンク */
+.social-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-navy-mid);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.social-link:hover {
+  border-color: var(--color-navy-light);
+  background: var(--color-tag-bg);
+}
+
+/* ============================================================
+   経歴タイムライン
+============================================================ */
+#history { background: var(--color-bg); }
+
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-border));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 40px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -36px;
+  top: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  border: 2px solid var(--color-bg);
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.timeline-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 6px;
+}
+
+.timeline-item p {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+/* ============================================================
+   スキル・技術
+============================================================ */
+#skills { background: var(--color-navy); }
+
+#skills .section-title { color: #fff; }
+#skills .section-label { color: var(--color-gold-light); }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.skill-category {
+  background: rgba(255,255,255,0.04);
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.2s;
+}
+
+.skill-category:hover { background: rgba(255,255,255,0.07); }
+
+.skill-category h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(184,150,74,0.2);
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.skill-name {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+}
+
+/* スキルレベルバー */
+.skill-bar-wrap {
+  width: 80px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-gold-light));
+  border-radius: 2px;
+  /* ★ width はインラインスタイルで各スキルに設定 */
+}
+
+/* ツール・ソフトウェアテーブル */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.tool-item {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.2s;
+}
+
+.tool-item:hover { background: rgba(255,255,255,0.07); }
+
+.tool-name {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.8);
+}
+
+.tool-level {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* ★ ツールレベルの色分け */
+.level-expert  { background: rgba(184,150,74,0.2); color: var(--color-gold-light); }
+.level-advanced{ background: rgba(53,77,138,0.4);  color: #9eb3e8; }
+.level-mid     { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.5); }
+
+/*
+  レベルラベルの目安（変更可）:
+    level-expert  → Daily Use  ／ 授業・制作で毎日使用
+    level-advanced→ Regular    ／ 制作で継続的に使用
+    level-mid     → Learning   ／ 学習中・触れた程度
+*/
+
+/* ============================================================
+   ゲーム作品
+============================================================ */
+#works { background: var(--color-surface); }
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+}
+
+.work-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  transition: box-shadow 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+
+.work-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(22,32,64,0.12);
+}
+
+/* 作品サムネイル */
+.work-thumb {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--color-tag-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-thumb-placeholder {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* 作品ナンバー装飾 */
+.work-number {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(22,32,64,0.1);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.work-body { padding: 28px; }
+
+.work-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.work-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 10px;
+}
+
+.work-desc {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* 担当領域タグ */
+.work-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.role-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 3px 8px;
+  background: var(--color-navy);
+  color: rgba(255,255,255,0.7);
+  border-radius: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* 作品詳細アコーディオン */
+.work-details {
+  border-top: 1px solid var(--color-border);
+  padding-top: 16px;
+  margin-top: 4px;
+  display: none; /* JS で toggle */
+}
+
+.work-details.open { display: block; }
+
+.work-details dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 8px 16px;
+  font-size: 13px;
+}
+
+.work-details dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  padding-top: 1px;
+}
+
+.work-details dd { color: var(--color-text); }
+
+.work-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--color-navy-mid);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.work-toggle:hover { background: var(--color-tag-bg); border-color: var(--color-navy-light); }
+
+/* ============================================================
+   コンテスト・展示会・取り組み
+============================================================ */
+#activities { background: var(--color-bg); }
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.activity-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.25s;
+}
+
+.activity-card:hover {
+  box-shadow: 0 6px 24px rgba(22,32,64,0.08);
+}
+
+/* 左ボーダーアクセント */
+.activity-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.activity-card.type-contest::before { background: var(--color-gold); }
+.activity-card.type-expo::before    { background: var(--color-navy-light); }
+.activity-card.type-work::before    { background: #3a7d6b; }
+
+.activity-type {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.type-contest .activity-type { color: var(--color-gold); }
+.type-expo    .activity-type { color: var(--color-navy-light); }
+.type-work    .activity-type { color: #3a7d6b; }
+
+.activity-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+}
+
+.activity-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.activity-desc {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.activity-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-gold);
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   コンタクト
+============================================================ */
+#contact {
+  background: var(--color-navy);
+  text-align: center;
+}
+
+#contact .section-label { color: var(--color-gold-light); }
+#contact .section-title { color: #fff; margin-bottom: 16px; }
+
+.contact-desc {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  max-width: 480px;
+  margin: 0 auto 48px;
+  line-height: 1.9;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.7);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.contact-link:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-light);
+}
+
+/* ============================================================
+   フッター
+============================================================ */
+footer {
+  background: #0f1729;
+  padding: 28px 40px;
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.25);
+}
+
+/* ============================================================
+   アニメーション（スクロール時フェードイン）
+============================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   レスポンシブ
+============================================================ */
+@media (max-width: 900px) {
+  :root { --section-gap: 80px; }
+  .container { padding: 0 24px; }
+  .nav-inner { padding: 0 24px; }
+  .nav-links { gap: 20px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-photo { aspect-ratio: 4/3; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .works-grid { grid-template-columns: 1fr; }
+  .activities-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 2.8rem; }
+}
