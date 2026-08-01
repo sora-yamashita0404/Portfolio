@@ -6,7 +6,7 @@
   <title>Portfolio — Game Programmer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -39,16 +39,15 @@
       <p class="hero-eyebrow">Game Programmer · Student Portfolio</p>
 
       <h1 class="hero-name">
-        Sora<br><span class="given">Yamashita</span>
+        Sora<br><span class="family-name">Yamashita</span>
       </h1>
 
       <p class="hero-title">京都デザイン＆テクノロジー専門学校 スーパーゲームクリエイター専攻</p>
 
       <p class="hero-desc">
-        ゲームプログラミングを学ぶ専門学生です。
-        授業や個人制作を通じてUnity / C#での開発に取り組んでいます。
-        まだ学ぶことばかりですが、コードの読みやすさと設計を意識しながら
-        日々スキルアップに努めています。
+        ゲームプログラミングを専門的に学ぶ専門学生です。
+        Unity / C#を中心に、チーム制作・個人制作を通じて実践的な開発経験を積んでいます。
+        「あとから読んでも意図が伝わるコード」を意識しながら、日々設計と向き合っています。
       </p>
 
       <div class="hero-cta">
@@ -76,13 +75,8 @@
         <!-- 写真エリア -->
         <div class="about-photo-wrap fade-up">
           <div class="about-photo">
-            <!-- ★ <img> タグに差し替えてください -->
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
-              <rect x="3" y="3" width="18" height="18" rx="2"/>
-              <circle cx="12" cy="10" r="3"/>
-              <path d="M6 21c0-3.314 2.686-6 6-6s6 2.686 6 6"/>
-            </svg>
-            <span>PHOTO HERE</span>
+            <!-- ★ 2000×1334の写真は縦長枠に収まるようobject-position(--photo-position)で位置調整してください -->
+            <img src="Images/photo.jpg" alt="プロフィール写真">
           </div>
           <div class="about-photo-frame"></div>
         </div>
@@ -94,11 +88,11 @@
 
           <p class="about-bio">
             京都デザイン＆テクノロジー専門学校でゲームプログラミングを学んでいます。
-            主にUnity / C#を使った開発に取り組んでおり、授業課題・チーム制作・個人制作を通じて
+            主にUnity / C#での開発に取り組み、授業課題・チーム制作・個人制作を通じて
             実践的なスキルを積み上げてきました。<br>
-            コードの品質・命名・設計に関心が強く、「あとから読んでも意図がわかるコード」を
-            書くことを意識しながら学習しています。まだ至らない点も多いですが、
-            ゲームプログラマーとしてチームに貢献できるよう、日々取り組んでいます。
+            特にコードの品質・命名・設計に関心が強く、「あとから読んでも意図がわかるコード」を
+            書くことを常に意識しています。まだ学ぶべきことは多いですが、
+            ゲームプログラマーとしてチームに貢献できるよう、日々知識と技術の幅を広げています。
             <!-- ★ 自由に書き換えてください -->
           </p>
 
@@ -124,18 +118,10 @@
 
           <!-- SNS・外部リンク -->
           <div class="social-links">
-            <a href="https://github.com/sora-yamashita0404/Portfolio" target="_blank" class="social-link">
+            <a href="https://github.com/sora-yamashita0404/Portfolio" target="_blank" rel="noopener noreferrer" class="social-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.648.5.5 5.648.5 12c0 5.09 3.292 9.4 7.862 10.924.575.106.785-.25.785-.555v-2.175c-3.198.695-3.87-1.54-3.87-1.54-.522-1.326-1.275-1.68-1.275-1.68-1.042-.712.08-.698.08-.698 1.152.08 1.758 1.183 1.758 1.183 1.023 1.753 2.685 1.247 3.34.953.104-.74.4-1.247.728-1.534-2.554-.29-5.237-1.277-5.237-5.685 0-1.256.449-2.283 1.183-3.088-.119-.29-.513-1.462.112-3.047 0 0 .965-.309 3.162 1.178A10.97 10.97 0 0 1 12 6.836c.977.005 1.96.132 2.88.386 2.196-1.487 3.16-1.178 3.16-1.178.626 1.585.232 2.757.113 3.047.736.805 1.182 1.832 1.182 3.088 0 4.42-2.688 5.392-5.25 5.676.413.356.78 1.055.78 2.128v3.155c0 .308.208.666.79.554C20.71 21.396 24 17.088 24 12 24 5.648 18.352.5 12 .5z"/></svg>
               GitHub
             </a>
-            <!-- <a href="https://qiita.com/" target="_blank" class="social-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm.5 17.5h-1v-5.5H6l6.5-8v13.5z"/></svg>
-              Qiita
-            </a>
-            <a href="https://twitter.com/" target="_blank" class="social-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              X (Twitter)
-            </a> -->
           </div>
         </div>
 
@@ -155,26 +141,26 @@
 
         <div class="timeline-item fade-up">
           <p class="timeline-year">2026年 4月（現在）</p>
-          <h4>京都デザイン＆テクノロジー専門学校 スーパーゲームクリエイター専攻 在学中</h4>
+          <h3>京都デザイン＆テクノロジー専門学校 スーパーゲームクリエイター専攻 在学中</h3>
           <p>ゲームプログラミングを専門的に学ぶ。Unity / C#を中心に、チーム制作・個人制作に取り組んでいる。</p>
         </div>
 
         <div class="timeline-item fade-up">
           <p class="timeline-year">2025年 12月</p>
-          <h4>産官学連携プロジェクト参加</h4>
+          <h3>産官学連携プロジェクト参加</h3>
           <p>東京の404 Not Foundで開催された、3日間集中のイマーシブコンテンツハッカソンに参加。</p>
         </div>
 
         <div class="timeline-item fade-up">
           <p class="timeline-year">2023年 4月</p>
-          <h4>京都デザイン＆テクノロジー専門学校 入学</h4>
+          <h3>京都デザイン＆テクノロジー専門学校 入学</h3>
           <p>ゲームプログラマーを目指し入学。C、C++、C#、Unityなどの基礎を学び始める。</p>
         </div>
 
         <div class="timeline-item fade-up">
           <p class="timeline-year">2023年 3月</p>
-          <!-- <h4>大阪暁光高等学校 卒業</h4> -->
-          <h4>高校 卒業</h4>
+          <!-- <h3>大阪暁光高等学校 卒業</h3> -->
+          <h3>高校 卒業</h3>
           <p>在学中から趣味でHTMLとCSSを学び、Web制作に興味を持つ。</p>
         </div>
 
@@ -194,7 +180,7 @@
 
         <!-- ★ プログラミング言語 -->
         <div class="skill-category">
-          <h4>Languages</h4>
+          <h3>Languages</h3>
 
           <div class="skill-item">
             <span class="skill-name">C#</span>
@@ -243,7 +229,7 @@
 
         <!-- ★ ゲームエンジン・フレームワーク -->
         <div class="skill-category">
-          <h4>Engine / Framework</h4>
+          <h3>Engine / Framework</h3>
 
           <div class="skill-item">
             <span class="skill-name">Unity</span>
@@ -283,7 +269,7 @@
 
         <!-- ★ 専門領域 -->
         <div class="skill-category">
-          <h4>Specialty</h4>
+          <h3>Specialty</h3>
 
           <div class="skill-item">
             <span class="skill-name">ゲームプレイ設計</span>
@@ -330,7 +316,7 @@
 
         <!-- ★ ライブラリ・プラグイン -->
         <div class="skill-category">
-          <h4>library / plugin</h4>
+          <h3>Library / Plugin</h3>
 
           <div class="skill-item">
             <span class="skill-name">UniTask</span>
@@ -445,7 +431,7 @@
             <span class="qualification-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="9.5"/></svg>
             </span>
-            <h4 class="qualification-name">Microsoft Azure AI Fundamentals</h4>
+            <h3 class="qualification-name">Microsoft Azure AI Fundamentals</h3>
           </div>
           <p class="qualification-date">2023年 11月 30日 取得</p>
         </div>
@@ -456,7 +442,7 @@
             <span class="qualification-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="9.5"/></svg>
             </span>
-            <h4 class="qualification-name">Microsoft Excel 2019</h4>
+            <h3 class="qualification-name">Microsoft Excel 2019</h3>
           </div>
           <p class="qualification-date">2024年 2月 28日 取得</p>
         </div>
@@ -467,7 +453,7 @@
             <span class="qualification-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="9.5"/></svg>
             </span>
-            <h4 class="qualification-name">Microsoft PowerPoint 2019</h4>
+            <h3 class="qualification-name">Microsoft PowerPoint 2019</h3>
           </div>
           <p class="qualification-date">2024年 2月 28日 取得</p>
         </div>
@@ -478,7 +464,7 @@
             <span class="qualification-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="9.5"/></svg>
             </span>
-            <h4 class="qualification-name">Microsoft Azure Fundamentals</h4>
+            <h3 class="qualification-name">Microsoft Azure Fundamentals</h3>
           </div>
           <p class="qualification-date">2025年 6月 29日 取得</p>
         </div>
@@ -489,7 +475,7 @@
             <span class="qualification-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12.5l2 2 4-4.5"/><circle cx="12" cy="12" r="9.5"/></svg>
             </span>
-            <h4 class="qualification-name">普通自動車第一種運転免許（AT限定）</h4>
+            <h3 class="qualification-name">普通自動車第一種運転免許（AT限定）</h3>
           </div>
           <p class="qualification-date">2026年 7月 3日 取得</p>
         </div>
@@ -511,7 +497,7 @@
         <!-- 作品 1 -->
         <div class="work-card fade-up">
           <div class="work-thumb">
-             <img src="Images/game_01.png" alt="メイン画像" height="300">
+            <img src="Images/game_01.png" alt="喫茶ぱずふれっくす タイトルビジュアル">
           </div>
 
           <div class="work-body">
@@ -525,9 +511,9 @@
             <h3>喫茶ぱずふれっくす</h3>
 
             <p class="work-desc">
-              レコードをはじいて、反射させゴールに誘導する3Dパズルアクションゲーム。
-              蓄音機に入るまでのレコードの反射回数に応じてスコアが増加するぞ。
-              ハイスコアをたたき出してランキング上位を目指そう！！
+              レコードをはじいて反射させ、ゴールへ導く3Dパズルアクションゲーム。
+              蓄音機に入るまでの反射回数に応じてスコアが増加していく。
+              ハイスコアを叩き出して、ランキング上位を目指そう！
             </p>
 
             <div class="work-roles">
@@ -556,14 +542,15 @@
 
                 <dt>担当詳細</dt>
                 <dd>
-                  プログラマーとしてはタイトルシーンとアウトゲーム全般を担当しました。
-                  サーバーとデータベースの構築・管理に挑戦し、ランキングのデータをサーバー側で管理するように実装しました。
-                  またチーム全体の進捗管理も担当させていただき、制作がスムーズに進むようにチームに貢献しました。
+                  タイトルシーンとアウトゲーム全般の実装を担当しました。<br>
+                  特にランキング機能では、スコアの不正な書き換えを防ぐためサーバー・データベースの構築にゼロから挑戦し、スコアの集計・保存をサーバー側で行う構成を実装しました。<br>
+                  並行してチーム全体の進捗管理も担当し、タスクの可視化とスケジュール調整を通じて制作が計画通りに進むよう努めました。
                 </dd>
 
                 <dt>実行ファイル</dt>
                 <dd>
-                  <a href="#" style="color: var(--color-navy-light); text-decoration: underline;">GitHub</a>
+                  <!-- ★ 実際のリポジトリ/実行ファイルのURLに差し替えてください -->
+                  <a href="#" class="detail-link" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </dd>
               </dl>
             </div>
@@ -573,7 +560,7 @@
         <!-- 作品 2 -->
         <div class="work-card fade-up">
           <div class="work-thumb">
-            <img src="Images/game_02.png" alt="メイン画像" height="300">
+            <img src="Images/game_02.png" alt="Unseen タイトルビジュアル">
           </div>
 
           <div class="work-body">
@@ -586,9 +573,9 @@
 
             <h3>Unseen</h3>
             <p class="work-desc">
-              研究所内で、逃げ出した実験体から逃げつつ、カードキーを探し脱出するホラーゲーム。
-              研究所内の監視カメラで敵の位置を確認しながら、カードキーを探そう！！
-              実験体に見つかったらゲームオーバーだ！！
+              逃げ出した実験体から逃げながら、研究所内に隠されたカードキーを探し出す脱出ホラーゲーム。
+              監視カメラで敵の位置を確認しつつ、慎重にルートを見極めよう。
+              実験体に見つかったらゲームオーバーだ！
             </p>
 
             <div class="work-roles">
@@ -617,15 +604,15 @@
 
                 <dt>担当詳細</dt>
                 <dd>
-                  ゲーム全体のプログラムと一部3Dモデルの作成を担当しました。
-                  サウンドを3Dサウンドで実装、監視カメラ視点で走査線を表示する
-                  ポストプロセスをシェーダーで実装するなど、ライティングやポストプロセスの設定にこだわり、
-                  没入感のあるホラーゲームになるようプランナーやデザイナーさんに相談しながら試行錯誤を繰り返しました。
+                  チーム唯一のプログラマーとして、ゲーム全体の実装と一部3Dモデルの制作を担当しました。<br>
+                  音の方向・距離感で敵の位置を把握できるよう3Dサウンドを実装し、監視カメラ越しの緊張感を演出するため走査線を表示するポストプロセスをシェーダーで自作しました。<br>
+                  ライティングやポストプロセスの設定はプランナー・デザイナーと相談しながら何度も調整を重ね、没入感のあるホラー体験に仕上げました。
                 </dd>
 
                 <dt>実行ファイル</dt>
                 <dd>
-                  <a href="#" style="color: var(--color-navy-light); text-decoration: underline;">GitHub</a>
+                  <!-- ★ 実際のリポジトリ/実行ファイルのURLに差し替えてください -->
+                  <a href="#" class="detail-link" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </dd>
               </dl>
             </div>
@@ -648,12 +635,11 @@
         <!-- 展示会 -->
         <div class="activity-card type-expo fade-up">
           <p class="activity-type">Exhibition</p>
-          <h4>BitSummit 2024 出展</h4>
+          <h3>BitSummit 2024 出展</h3>
           <p class="activity-date">2024年 7月</p>
           <p class="activity-desc">
-            学内の作品審査会を通過し、初めて公の場に出展しました。
-            チームで制作した作品を初めて来場者の方に試遊していただきました。
-            実際にプレイしてもらう中で多くのフィードバックをいただき、
+            学内審査を通過し、チームで制作した作品を初めて一般来場者の方に試遊していただきました。
+            実際にプレイする様子を間近で見ながら数多くのフィードバックをいただき、
             ユーザー目線の大切さを実感する貴重な経験になりました。
           </p>
         </div>
@@ -661,56 +647,55 @@
         <!-- 展示会 -->
         <div class="activity-card type-expo fade-up">
           <p class="activity-type">Exhibition</p>
-          <h4>BitSummit 2025 出展</h4>
+          <h3>BitSummit 2025 出展</h3>
           <p class="activity-date">2025年 7月</p>
           <p class="activity-desc">
-            学内の作品審査会を通過し、出展させていただきました。
-            他学年合同、多人数での初めての制作ということで、プログラマーのタスク管理、
-            チーム全体の進捗管理をメインに担当しました。プログラマーとしては、
-            アウトゲーム部分、サーバー管理を担当しました。
+            学内審査を通過し、出展させていただきました。
+            他学年合同・大人数での制作は初めての経験で、プログラマーチームのタスク管理と
+            プロジェクト全体の進捗管理を中心に担当しました。実装面ではアウトゲームと
+            サーバー管理を担当し、マネジメントと開発を両立させながらチームを支えました。
           </p>
         </div>
 
         <!-- 企業プロジェクト -->
         <div class="activity-card type-work fade-up">
           <p class="activity-type">Project</p>
-          <h4>株式会社STYLY 産官学連携プロジェクト</h4>
+          <h3>株式会社STYLY 産官学連携プロジェクト</h3>
           <p class="activity-date">2025年 12月</p>
           <p class="activity-desc">
-            コンセプトメイクから実制作まで、0 → 1で作品制作する方法論を学ぶ、
+            コンセプトメイクから実制作まで、0→1で作品を作り上げる方法論を学ぶ
             3日間集中のイマーシブコンテンツハッカソンに参加させていただきました。
-            404 Not Foundにある横幅12mのLEDスクリーンとAplle Vision Proの立体視表現を
-            組み合わせた映像作品の作成です。チームメンバー全員でコンセプト、企画の立案を行い、
-            エンジニアとしては、Unityとビジュアルスクリプティングを使用して、インタラクトや演出の制御、
-            デザイナーから渡されたモデル、アニメーションの実装を担当しました。特殊なプラットフォームだったので
-            操作、実装、デバックを行うのが非常に大変でしたが、「ゲームなどにも使用できないかな」や「こんなこともできるのか」など、
-            新たな発見や考えを得ることができました。
+            制作したのは、404 Not Foundにある横幅12mのLEDスクリーンとApple Vision Proの
+            立体視表現を組み合わせた映像作品です。企画立案はチーム全員で行い、エンジニアとしては
+            Unityとビジュアルスクリプティングを用いてインタラクションや演出を制御し、
+            デザイナーから渡されたモデル・アニメーションの実装を担当しました。
+            特殊なプラットフォームでの開発・デバッグには苦労しましたが、
+            「ゲームなどの用途にも応用できるのでは」といった新しい視点を得られる貴重な経験になりました。
           </p>
         </div>
 
         <!-- 展示会 -->
         <div class="activity-card type-expo fade-up">
           <p class="activity-type">Exhibition</p>
-          <h4>BitSummit 2026 出展</h4>
+          <h3>BitSummit 2026 出展</h3>
           <p class="activity-date">2026年 5月</p>
           <p class="activity-desc">
-            学内の作品審査会をトップで通過し、出展させていただきました。
-            制作が始まった頃はチーム内で、没入感と怖さの表現を念頭に置いて制作をしていこうと考えをまとめ、
-            制作を開始しました。怖さの表現方法やライティングについてはチーム全体で相談し、
-            方向性を決めながら制作を進めていきました。ゲーム内は3Dサウンドで実装していたため、
-            展示会場でも快適にプレイしてもらえるように当日はヘッドフォンを準備して出展しました。
+            学内審査をトップの成績で通過し、出展させていただきました。
+            制作初期の段階で「没入感」と「怖さの表現」をチームの軸として定め、
+            怖さの見せ方やライティングについて都度チーム全体ですり合わせながら方向性を固めていきました。
+            ゲーム内の音声は3Dサウンドで実装していたため、会場でも没入感を損なわないよう
+            当日はヘッドフォンを用意して展示しました。
           </p>
         </div>
 
         <!-- 自主制作 -->
         <div class="activity-card type-work fade-up">
           <p class="activity-type">Personal Project</p>
-          <h4>個人制作・自主学習</h4>
+          <h3>個人制作・自主学習</h3>
           <p class="activity-date">継続中</p>
           <p class="activity-desc">
-            授業外でも個人制作を続けています。技術記事（Qiita）への投稿や、
-            気になった機能の実装サンプルをGitHubで公開するなど、
-            アウトプットを通じた学習を意識しています。
+            授業外でも個人制作を継続中です。気になった機能の実装サンプルをGitHubで公開したり、
+            学んだ内容を技術記事として発信したりと、アウトプットを通じた学習を意識しています。
           </p>
         </div>
 
@@ -734,17 +719,9 @@
 
       <div class="contact-links">
         <!-- ★ href を実際のアドレスに変更してください -->
-        <a href="sora.yamashita0404@gmail.com" class="contact-link">
+        <a href="mailto:sora.yamashita0404@gmail.com" class="contact-link">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
           Email
-        </a>
-        <!-- <a href="https://twitter.com/" target="_blank" class="contact-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          X (Twitter)
-        </a> -->
-        <a href="https://github.com/sora-yamashita0404/Portfolio" target="_blank" class="contact-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.648.5.5 5.648.5 12c0 5.09 3.292 9.4 7.862 10.924.575.106.785-.25.785-.555v-2.175c-3.198.695-3.87-1.54-3.87-1.54-.522-1.326-1.275-1.68-1.275-1.68-1.042-.712.08-.698.08-.698 1.152.08 1.758 1.183 1.758 1.183 1.023 1.753 2.685 1.247 3.34.953.104-.74.4-1.247.728-1.534-2.554-.29-5.237-1.277-5.237-5.685 0-1.256.449-2.283 1.183-3.088-.119-.29-.513-1.462.112-3.047 0 0 .965-.309 3.162 1.178A10.97 10.97 0 0 1 12 6.836c.977.005 1.96.132 2.88.386 2.196-1.487 3.16-1.178 3.16-1.178.626 1.585.232 2.757.113 3.047.736.805 1.182 1.832 1.182 3.088 0 4.42-2.688 5.392-5.25 5.676.413.356.78 1.055.78 2.128v3.155c0 .308.208.666.79.554C20.71 21.396 24 17.088 24 12 24 5.648 18.352.5 12 .5z"/></svg>
-          GitHub
         </a>
       </div>
     </div>
@@ -794,9 +771,9 @@
     const navObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          navLinks.forEach(a => a.style.color = '');
+          navLinks.forEach(a => a.classList.remove('active'));
           const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
-          if (active) active.style.color = 'rgba(212,174,106,0.9)';
+          if (active) active.classList.add('active');
         }
       });
     }, { rootMargin: '-45% 0px -50%' });
