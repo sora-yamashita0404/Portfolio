@@ -601,6 +601,65 @@ nav {
 */
 
 /* ============================================================
+   資格
+============================================================ */
+#qualifications { background: var(--color-bg); }
+
+.qualification-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.qualification-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: padding-left 0.2s;
+}
+
+.qualification-item:hover { padding-left: 8px; }
+
+.qualification-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 資格アイコン（丸バッジ） */
+.qualification-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gold);
+}
+
+.qualification-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-navy);
+}
+
+.qualification-date {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ============================================================
    ゲーム作品
 ============================================================ */
 #works { background: var(--color-surface); }
@@ -919,6 +978,7 @@ footer {
   .tools-grid { grid-template-columns: 1fr; }
   .works-grid { grid-template-columns: 1fr; }
   .activities-grid { grid-template-columns: 1fr; }
+  .qualification-item { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
 
 @media (max-width: 600px) {
